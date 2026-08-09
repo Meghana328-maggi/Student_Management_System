@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSphere - Student Management System</title>
+  <meta name="description" content="A premium offline Student Management System built using pure HTML, CSS, and JS.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- Sidebar Left Layout (Wired up in ui.js) -->
+    <div id="sidebar-container" class="sidebar"></div>
+    
+    <!-- Main Right Content Wrapper -->
+    <div style="flex-grow: 1; display: flex; flex-direction: column;">
+      
+      <!-- Sticky Navigation Bar (Wired in ui.js) -->
+      <header id="header-container" class="sticky-navbar"></header>
+      
+      <!-- Core Main Page Content -->
+      <main class="main-content">
+        
+        <!-- Welcome Hero Banner -->
+        <div class="welcome-hero" style="background-image: linear-gradient(135deg, rgba(30, 58, 138, 0.9) 0%, rgba(59, 130, 246, 0.9) 100%), url('images/banner.jpg'); background-size: cover; background-position: center;">
+          <div class="hero-content">
+            <h1 class="hero-title">EduSphere Portal</h1>
+            <p class="hero-subtitle">Simplify student administration, manage records, track metrics, and run bulk data exports entirely in-browser. All information is secured inside Local Storage.</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="students.html" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                Open Student List
+              </a>
+              <a href="add-student.html" class="btn btn-secondary" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff;">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Register Student
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Statistics Panel -->
+        <div class="home-grid" style="margin-bottom: 24px;">
+          <div class="glass-card" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: center; padding: 25px;">
+            <div style="text-align: center; border-right: 1px solid var(--border-color);">
+              <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Enrollment</span>
+              <h2 id="home-total-students" style="font-size: 36px; font-weight: 800; color: var(--primary-color); margin-top: 5px;">0</h2>
+            </div>
+            <div style="text-align: center; border-right: 1px solid var(--border-color);">
+              <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active Departments</span>
+              <h2 id="home-total-depts" style="font-size: 36px; font-weight: 800; color: var(--success-color); margin-top: 5px;">0</h2>
+            </div>
+            <div style="text-align: center;">
+              <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Unique Courses</span>
+              <h2 id="home-total-courses" style="font-size: 36px; font-weight: 800; color: var(--warning-color); margin-top: 5px;">0</h2>
+            </div>
+          </div>
+          <div class="glass-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center;">
+            <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Local Storage Integrity</span>
+            <div style="display: flex; align-items: center; gap: 8px; color: var(--success-color); font-weight: 700; margin-top: 8px; font-size: 15px;">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Fully Operational</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation grid and home grid -->
+        <div class="home-grid">
+          
+          <!-- Left side layout -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="home-nav-cards">
+              <a href="dashboard.html" class="nav-card">
+                <div class="nav-card-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                </div>
+                <h3 class="nav-card-title">Dashboard View</h3>
+                <p class="nav-card-desc">Examine detailed enrollment ratios, year metrics, department graphs, and recent student submissions.</p>
+              </a>
+              <a href="students.html" class="nav-card">
+                <div class="nav-card-icon" style="background: var(--success-light); color: var(--success-color);">
+                  <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                </div>
+                <h3 class="nav-card-title">Student Directory</h3>
+                <p class="nav-card-desc">Search, sort, filter, and page through the database. View, edit, or remove profiles instantly.</p>
+              </a>
+            </div>
+            
+            <!-- Project overview panel -->
+            <div class="glass-card">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Educational Platform Features</h3>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 15px;">
+                EduSphere delivers a client-centric application designed to manage student registration workflows. Without relying on external backend servers, it uses the local browser storage buffer to maintain consistent operations, even on hardware refreshes.
+              </p>
+              <ul style="font-size: 13px; color: var(--text-secondary); line-height: 1.8; padding-left: 20px;">
+                <li>Live regex verification styling on inputs.</li>
+                <li>Import database copies from JSON format, or download backup files.</li>
+                <li>Print official lists directly or render student profile cards.</li>
+                <li>Operate fully using keyboard shortcut bindings.</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- Right side: Recent Feed -->
+          <div class="recent-feed-card">
+            <div class="feed-header">
+              <span>Recent Registrations</span>
+              <a href="students.html" class="link-btn">View All</a>
+            </div>
+            <div id="home-recent-feed" style="display: flex; flex-direction: column; gap: 5px; flex-grow: 1;">
+              <!-- Javascript injects feed here -->
+            </div>
+          </div>
+          
+        </div>
+
+      </main>
+      
+    </div>
+  </div>
+
+  <!-- Shared Javascript Dependencies -->
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

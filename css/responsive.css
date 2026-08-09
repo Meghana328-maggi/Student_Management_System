@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Responsive Adaptations - Mobile, Tablet, Laptop Viewport Adjustments
+   ========================================================================== */
+
+/* 1. Large Screen Adjustments (Desktop & Laptops) */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 2. Tablet Screen Adjustments */
+@media (max-width: 1024px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-card {
+    height: 340px;
+  }
+
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 3. Small Screen Adjustments (Mobile & Large Phones) */
+@media (max-width: 768px) {
+  /* Sidebar Drawer Behavior */
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Header & Navbar Adjustments */
+  .sticky-navbar {
+    left: 0;
+    padding: 0 20px;
+  }
+
+  .mobile-toggle {
+    display: block;
+    margin-right: 15px;
+  }
+
+  .header-right {
+    gap: 15px;
+  }
+
+  .system-time, .quick-stats-top {
+    display: none; /* Hide non-essential metrics on small phone headers */
+  }
+
+  /* Core Layout Shift */
+  .main-content {
+    margin-left: 0;
+    padding: 100px 15px 30px;
+  }
+
+  .main-content + .scroll-to-top {
+    margin-left: 0;
+    left: 20px;
+  }
+
+  /* Grid Reductions */
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  /* Table and Actions adjust */
+  .controls-actions-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-box-wrapper {
+    max-width: 100%;
+  }
+
+  .action-buttons-group {
+    width: 100%;
+  }
+
+  .action-buttons-group .btn {
+    flex-grow: 1;
+    font-size: 13px;
+  }
+
+  /* Dialog layout updates */
+  .profile-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .profile-avatar-section {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+  }
+
+  .modal-card {
+    max-width: 90%;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-row.full-width {
+    grid-column: span 1;
+  }
+}
+
+/* 4. Extra Small Devices (Portrait Phones) */
+@media (max-width: 480px) {
+  .header-title {
+    font-size: 18px;
+  }
+
+  .breadcrumb-crumbs {
+    display: none; /* Hide breadcrumb steps to make space */
+  }
+
+  .showing-rows-info {
+    text-align: center;
+    width: 100%;
+  }
+
+  .table-footer-controls {
+    justify-content: center;
+  }
+}

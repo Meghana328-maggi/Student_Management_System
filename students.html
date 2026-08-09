@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSphere - Student Directory</title>
+  <meta name="description" content="Search, filter, page, and perform bulk operations on student records.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/students.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- Sidebar Left Panel (Wired in ui.js) -->
+    <div id="sidebar-container" class="sidebar"></div>
+    
+    <!-- Main Right Content Workspace -->
+    <div style="flex-grow: 1; display: flex; flex-direction: column;">
+      
+      <!-- Sticky Navigation Bar (Wired in ui.js) -->
+      <header id="header-container" class="sticky-navbar"></header>
+      
+      <!-- Core Main Page Content -->
+      <main class="main-content">
+        
+        <div id="students-wrapper">
+          
+          <!-- Control Panel: Actions & Advanced Filters -->
+          <section class="controls-card">
+            
+            <div class="controls-actions-row">
+              <!-- Realtime Search Query Box -->
+              <div class="search-box-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" class="search-input" placeholder="Search by name, ID, course, mail... (Alt+F)">
+              </div>
+              
+              <!-- Quick Export & Import controls -->
+              <div class="action-buttons-group">
+                <a href="add-student.html" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  Add Student
+                </a>
+                
+                <button class="btn btn-secondary" id="btn-export-csv" title="Export matching to CSV spreadsheet">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Export CSV
+                </button>
+                
+                <button class="btn btn-secondary" id="btn-export-json" title="Download backup of database">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="13" y2="17"></line></svg>
+                  Backup JSON
+                </button>
+
+                <button class="btn btn-secondary" id="btn-import-json" title="Import database copy JSON">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  Import JSON
+                </button>
+                <input type="file" id="file-import-input" accept=".json" style="display: none;">
+
+                <button class="btn btn-secondary" id="btn-print-list" title="Open print preview window">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                  Print
+                </button>
+                
+                <button class="btn btn-danger btn-sm" id="btn-clear-db" title="Wipe out local records and reload defaults" style="margin-left: 10px;">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  Reset DB
+                </button>
+              </div>
+            </div>
+
+            <!-- Filters Grid Row -->
+            <div class="filters-grid">
+              
+              <div class="filter-group">
+                <label for="filter-dept" class="filter-label">Faculty Department</label>
+                <select id="filter-dept" class="filter-select">
+                  <option value="">All Departments</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Management">Management</option>
+                  <option value="Social Sciences">Social Sciences</option>
+                  <option value="Humanities">Humanities</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-course" class="filter-label">Course Module</label>
+                <select id="filter-course" class="filter-select">
+                  <option value="">All Courses</option>
+                  <option value="Computer Science Engineering">Computer Science</option>
+                  <option value="Information Technology">Information Tech</option>
+                  <option value="Business Administration">Business Admin</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="Economics">Economics</option>
+                  <option value="English Literature">English Lit</option>
+                  <option value="Mechanical Engineering">Mechanical Eng</option>
+                  <option value="Financial Accounting">Financial Accounting</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-year" class="filter-label">Academic Year</label>
+                <select id="filter-year" class="filter-select">
+                  <option value="">All Years</option>
+                  <option value="1st">1st Year</option>
+                  <option value="2nd">2nd Year</option>
+                  <option value="3rd">3rd Year</option>
+                  <option value="4th">4th Year</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-gender" class="filter-label">Student Gender</label>
+                <select id="filter-gender" class="filter-select">
+                  <option value="">All Genders</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              
+            </div>
+            
+          </section>
+
+          <!-- Core Table Directory Card -->
+          <section class="directory-card">
+            <div class="table-responsive">
+              <table class="modern-table">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="id" title="Sort by Student ID">Student ID</th>
+                    <th>Photo</th>
+                    <th class="sortable" data-sort="name" title="Sort by Student Name">Full Name</th>
+                    <th class="sortable" data-sort="email" title="Sort by Email">Email Address</th>
+                    <th>Phone</th>
+                    <th class="sortable" data-sort="course" title="Sort by Course">Course</th>
+                    <th class="sortable" data-sort="department" title="Sort by Department">Department</th>
+                    <th class="sortable" data-sort="year" title="Sort by Year">Academic Year</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody">
+                  <!-- JavaScript loads matching rows here -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Footer Pagination and Counters -->
+            <div class="table-footer-controls">
+              <div class="showing-rows-info" id="total-rows-showing">
+                Showing 0 to 0 of 0 students
+              </div>
+              
+              <div class="pagination-group">
+                <button class="page-btn" id="btn-prev-page" aria-label="Previous Page">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  Prev
+                </button>
+                <span class="page-indicator-text" id="page-indicator">Page 1 of 1</span>
+                <button class="page-btn" id="btn-next-page" aria-label="Next Page">
+                  Next
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          
+        </div>
+
+      </main>
+      
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="js/storage.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
